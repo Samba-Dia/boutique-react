@@ -1,32 +1,26 @@
-# React + TypeScript + Vite
+# Mini-boutique React
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Une petite boutique en ligne réalisée avec React et TypeScript. On peut
+chercher un produit, filtrer par catégorie et gérer son panier.
 
-Currently, two official plugins are available:
+## Démarrer le projet
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+    npm install
+    npm run dev
 
-## React Compiler
+## Fonctionnalités
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Catalogue de six produits avec leurs prix en F CFA
+- Recherche par nom et filtre par catégorie
+- Ajout et retrait d'articles dans le panier
+- Total et nombre d'articles mis à jour automatiquement
 
-## Expanding the Oxlint configuration
+## De TypeScript à React
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+**Les appels d'affichage.** Dans l'atelier 1, j'appelais afficherPanier()
+7 fois et afficherCatalogue() 2 fois, en plus des deux écouteurs de filtres.
+Dans l'atelier 2, je ne les appelle plus : React réaffiche la page quand
+un état change.
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+**Les fichiers identiques.** types.ts, catalogue.ts, outils.ts et panier.ts
+sont repris sans modification, car ils ne touchent pas à la page.
